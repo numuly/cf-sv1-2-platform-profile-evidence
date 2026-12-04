@@ -4,7 +4,7 @@ The Linux sample files are intentionally headerless — they are written by the
 harness one row per second and the header costs nothing but noise. This file is
 the schema that goes with them. (The Windows sample files do carry a header.)
 
-## Linux sample files — `linux/**/r*_*.csv`, `bat_*.csv`, `state_*.csv`
+## Linux sample files — `data/linux/**/r*_*.csv`, `bat_*.csv`, `state_*.csv`
 
 | # | column | unit | source |
 |---|---|---|---|
@@ -15,7 +15,7 @@ the schema that goes with them. (The Windows sample files do carry a header.)
 | 5 | `t_sen1` | m°C | EC-exported thermal zone `SEN1` |
 
 Package power is **not** a column: it is `Δ(column 2) / 1e6 / Δ(column 1)` —
-see `../METHOD.md`, and mind the dropped-sample caveat there.
+see `METHOD.md`, and mind the dropped-sample caveat there.
 
 State naming in `r<round>_<state>.csv`: `active`/`quiet` is the fan policy
 (`SEFM` 0/1), `locked`/`unlimited` is the TDP policy (`SEPL` 1/0).
@@ -28,7 +28,7 @@ State naming in `r<round>_<state>.csv`: `active`/`quiet` is the fan policy
 | `<sample>.csv.meta` | pre/post EC context line (`AC`, `S0IX`, `PWRS`, `CEFM`, `EPLE`, profile), the sysbench score, `MSR 0x610` PL1/PL2, the state written |
 | `summary.csv` | per-campaign table: `round, state, sysbench_e_per_s, pkg_w, pkg_max_mdegC` — `pkg_w` is the full-window average of that round |
 
-## Windows sample files — `windows/**/r*_*.csv`
+## Windows sample files — `data/windows/**/r*_*.csv`
 
 | column | unit | meaning |
 |---|---|---|

@@ -3,8 +3,8 @@
 # Machine-readable licence mapping (REUSE / SPDX).  The human summary is in
 # LICENSE; this file is authoritative for paths.
 #
-#   driver/    the kernel driver change (patch) -> GPL-2.0-only
-#   everything else (docs, data, tools) -> CC-BY-4.0
+#   cf-sv1-...patch   the kernel driver change (patch) -> GPL-2.0-only
+#   everything else (docs, data, tools, reports) -> CC-BY-4.0
 #
 # Individual files may carry their own SPDX-License-Identifier header; those
 # always win over the annotations below.
@@ -12,23 +12,23 @@
 version = 1
 
 [[annotations]]
-path = "driver/**"
+path = "cf-sv1-platform_profile-quirk.patch"
 SPDX-FileCopyrightText = "2026 Wu Zhipeng <zepwu@foxmail.com>"
 SPDX-License-Identifier = "GPL-2.0-only"
 
 [[annotations]]
-path = ["README.md", "LICENSE", "REUSE.toml", "docs/**", "linux/**", "windows/**", "superseded/**", "tools/**"]
+path = ["README.md", "REPORT.md", "LICENSE", "REUSE.toml", "docs/**", "data/**", "tools/**"]
 SPDX-FileCopyrightText = "2026 Wu Zhipeng <zepwu@foxmail.com>"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = "windows/tools/IntelMSR.bin"
+path = "data/windows/tools/IntelMSR.bin"
 SPDX-FileCopyrightText = "PawnIO project"
 SPDX-License-Identifier = "LicenseRef-PawnIO"
-comment = "Third-party PawnIO module, redistributed unchanged for verification; see windows/tools/README.md"
+comment = "Third-party PawnIO module, redistributed unchanged for verification; see data/windows/tools/README.md"
 
 [[annotations]]
-path = "windows/tools/LpcACPIEC.bin"
+path = "data/windows/tools/LpcACPIEC.bin"
 SPDX-FileCopyrightText = "PawnIO project"
 SPDX-License-Identifier = "LicenseRef-PawnIO"
-comment = "Third-party PawnIO module, redistributed unchanged for verification; see windows/tools/README.md"
+comment = "Third-party PawnIO module, redistributed unchanged for verification; see data/windows/tools/README.md"

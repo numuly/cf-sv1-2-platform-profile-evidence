@@ -21,9 +21,9 @@ settable fan speed), and `thermal` governs temperature reactively, whereas here
 we are choosing between firmware policies. This is the same shape as the vendor
 mappings already merged for several other laptops.
 
-Evidence: `linux/ac-4state/` (the toggles are a power
-lever and a temperature lever), `linux/acpi/ssdt2.dsl` (the `IETM`/`REFM`/
-`REPL` path), `docs/METHOD.md`.
+Evidence: `../data/linux/ac-4state/` (the toggles are a power
+lever and a temperature lever), `../data/linux/acpi/ssdt2.dsl` (the `IETM`/`REFM`/
+`REPL` path), `METHOD.md`.
 
 ## 2. Does this fight `thermald` / DPTF?
 
@@ -35,7 +35,7 @@ even if something changes the state behind its back, the reported profile
 follows instead of going stale.
 
 Evidence — boot A/B capture, interaction capture, and the boot-transient caveat:
-`linux/thermald/`.
+`../data/linux/thermald/`.
 
 ## 3. Why does CF-SR4 get `cool` while the other models only get
 `balanced`/`quiet`/`performance`?
@@ -52,7 +52,7 @@ technical limit**:
 * the measurements do not depend on the choice — `cool` and `balanced` are the
   same EC state.
 
-Evidence: `driver/cf-sv1-platform_profile-quirk.patch`, the round-3 reply in
+Evidence: `../cf-sv1-platform_profile-quirk.patch`, the round-3 reply in
 the [thread](https://lore.kernel.org/all/tencent_36C6A22A8A475F824CB6BAC101A1F272E709@qq.com/),
 and the corrected AC matrix where
 `active-locked` is the state in question.
@@ -65,4 +65,4 @@ and the corrected AC matrix where
   structs, keep the model notes in the message).
 * Can this be tested without the driver? Yes for the firmware path: the EC
   booleans can be written with `acpi_call` — that is how the measurement campaign
-  was done before v4 existed. See `docs/TESTING.md`.
+  was done before v4 existed. See `TESTING.md`.

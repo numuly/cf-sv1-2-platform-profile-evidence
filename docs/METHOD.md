@@ -3,11 +3,11 @@
 The tables can be recomputed from the raw CSVs. Where something was not
 recorded at the time it is listed under "Not recorded" rather than guessed.
 
-## Linux side (`linux/`)
+## Linux side (`../data/linux/`)
 
 **Hardware, firmware, software.** Captured once, where it belongs, and not
-repeated here: `../linux/environment.txt` for the measurement session (machine,
-BIOS, kernel, tools, EC/RAPL paths) and `../windows/environment.txt` for the
+repeated here: `../data/linux/environment.txt` for the measurement session (machine,
+BIOS, kernel, tools, EC/RAPL paths) and `../data/windows/environment.txt` for the
 Windows one.
 
 **What is being measured.** The firmware's own fan/TDP policy, reached by the
@@ -21,11 +21,11 @@ written straight to the EC through `acpi_call` (`/proc/acpi/call`,
 under discussion. `CEFM`/`EPLE` are read back after every write; a run whose
 read-back did not match was discarded (none were).
 
-**Held for every run** (the captured values are in `../linux/environment.txt`):
+**Held for every run** (the captured values are in `../data/linux/environment.txt`):
 the userspace fan governor is parked (`mode=system`, `TFN1._FSL` released) so
 the firmware owns the fan — otherwise a profile write is masked; EPP =
 `performance` with turbo enabled; `thermald` stopped (its one-shot `_OSC`
-unlock is measured separately in `../linux/thermald/`); and no userspace power
+unlock is measured separately in `../data/linux/thermald/`); and no userspace power
 daemon was re-applying the profile.
 
 **Sequence per state**
@@ -71,7 +71,7 @@ a mean.
 window of each round; the per-round values are in `summary.csv` and the `.meta`
 files, so the spread is visible.
 
-## Windows side (`windows/`)
+## Windows side (`../data/windows/`)
 
 * Logger: LibreHardwareMonitor 0.9.6 with PawnIO 2.2.0, 1 Hz, package power and
   package temperature.
@@ -83,7 +83,7 @@ files, so the spread is visible.
   EPP=100 are the two arms, crossed with the Panasonic `FanControl.Mode`
   (cool/quiet).
 * Wall input power: a plug-in meter on the AC input, read as a range while the
-  state was held at steady load (`../windows/power/wall-meter.csv`).
+  state was held at steady load (`../data/windows/power/wall-meter.csv`).
 * Aggregation: median over the pooled load samples of 3 rounds per state; max
   package temperature over all samples of the state.
 
@@ -97,7 +97,7 @@ conclusion, but they are the first things a reviewer asks about:
 * exact `thermald` version;
 * the OS point release, and `apt` versions beyond `iasl 20251212`;
 * the raw `lscpu` / `uname -a` / `lsmod` of the measurement session (the kernel
-  string in `../linux/environment.txt` is taken from the run logs);
+  string in `../data/linux/environment.txt` is taken from the run logs);
 * wall-meter model, resolution and sampling interval (readings are given as
   ranges, e.g. 34.5–35.5 W);
 * room/ambient temperature during the runs (the 30 s settle and 40 s cooldown

@@ -11,4 +11,4 @@ answer the questions a reviewer actually asks:
 | `TESTING.md` | how to reproduce this on your own Let's Note and report a `Tested-by` |
 
 None of them carries its own copy of the results — the tables live next to the
-data they describe (`../linux/`, `../windows/`).
+data they describe (`../data/linux/`, `../data/windows/`).

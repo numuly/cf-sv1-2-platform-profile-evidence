@@ -26,26 +26,27 @@ turbo on, `thermald` stopped. Method and limits: `docs/METHOD.md`.
 
 The v5 re-run on Debian 7.3.4 reproduced the lever (10.09/9.92 W locked vs
 24.22/25.16 W unlocked); the full table, build/load report and validity checks
-are in `driver/v5-20261204/README.md`. The table above is the original v3 measurement
-and is left unchanged.
+are in `REPORT.md`. The table above is the original v3 measurement and is left
+unchanged.
 
 ## Layout
 
 ```
-linux/       Linux measurements (README.md there)
-windows/     Windows 11 measurements, same unit (README.md there)
-driver/      DMI entry + reports by test date: current v5 in
-             driver/v5-20261204/ (report + logs, including the 3 × 4 AC
-             campaign), v4/v3 under driver/archive/
-docs/        METHOD, COLUMNS, FAQ, TESTING
-superseded/  retracted round-1 data
-tools/       the measurement harness, the personal-data gate, the doc-number gate
+REPORT.md                 current v5 test report (2026-12-04)
+cf-sv1-...patch           the DMI entry (patch 2/2 of v5)
+data/linux/               Linux measurements — the firmware path
+data/windows/             Windows 11 measurements on the same unit
+data/driver/v5-20261204/  v5 raw logs + 3 × 4 AC campaign
+data/driver/v4-20261026/  v4 raw logs
+data/superseded/          retracted round-1 data
+docs/                     METHOD, COLUMNS, FAQ, TESTING
+docs/archive/             v4 and v3 reports
+tools/                    the measurement harness and the personal-data gate
 ```
 
 To reproduce: v5 already carries the entry as patch 2/2; for the v4 path,
-`patch -p1 < driver/cf-sv1-platform_profile-quirk.patch` on top of v4.
-Recipe and build gotchas: `driver/v5-20261204/README.md`; other models:
-`docs/TESTING.md`.
+`patch -p1 < cf-sv1-platform_profile-quirk.patch` on top of v4. Recipe and
+build gotchas: `REPORT.md`; other models: `docs/TESTING.md`.
 
 ## Status
 
@@ -55,18 +56,18 @@ mapping (`cool`/`quiet`/`performance`, reusing `quirk_cf_sr4`).
 
 The exact v5 series was built, loaded and round-trip tested on this unit on
 2026-12-04: choices, both write frontends, `custom`, ABI rejects, two s2idle
-cycles and dmesg (`driver/v5-20261204/README.md`). The 3 × 4 AC campaign was re-run on
-the same code and is in `driver/v5-20261204/logs/ac-4state/`. The v5 `Tested-by:`
-reply is the remaining step.
+cycles and dmesg (`REPORT.md`). The 3 × 4 AC campaign was re-run on the same
+code and is in `data/driver/v5-20261204/ac-4state/`. The v5 `Tested-by:` reply
+is the remaining step.
 
 Data states: `v5-test-20261204` (functional v5 evidence),
 `v5-ac-4state-20261204` (v5 AC campaign), `v4-test-20261026` (v4 evidence) and
 `round-3-20261018` (v3 measurements). The round-1 AC table is retracted
-(`superseded/`).
+(`data/superseded/`).
 
 ## Notes
 
-* Serial numbers, the MSDM table and host names were removed from the published
-  captures (`tools/check-personal-info.py`).
-* `driver/` is GPL-2.0-only, everything else CC-BY-4.0 (`REUSE.toml`); the two
-  `windows/tools/*.bin` are third-party PawnIO modules.
+* Serial numbers, the MSDM table, host names and Wi-Fi MAC addresses were
+  removed from the published captures (`tools/check-personal-info.py`).
+* The DMI entry is GPL-2.0-only, everything else CC-BY-4.0 (`REUSE.toml`); the
+  two `data/windows/tools/*.bin` are third-party PawnIO modules.

@@ -3,8 +3,8 @@
 """Keep the tables in the READMEs honest.
 
 The headline results are deliberately repeated: the root README shows them so a
-visitor sees the answer immediately, `linux/README.md` shows them so the Linux
-directory explains itself, and `windows/README.md` shows the Windows ones. This
+visitor sees the answer immediately, `data/linux/README.md` shows them so the Linux
+directory explains itself, and `data/windows/README.md` shows the Windows ones. This
 script turns that duplication into a checked invariant -- it recomputes every
 figure from the raw summaries and fails if a README disagrees.
 
@@ -20,9 +20,9 @@ import statistics
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AC_SUMMARY = ROOT / "linux/ac-4state/summary.csv"
-WIN_SUMMARY = ROOT / "windows/summary.csv"
-WALL_METER = ROOT / "windows/power/wall-meter.csv"
+AC_SUMMARY = ROOT / "data/linux/ac-4state/summary.csv"
+WIN_SUMMARY = ROOT / "data/windows/summary.csv"
+WALL_METER = ROOT / "data/windows/power/wall-meter.csv"
 
 # EC state -> the two booleans (SEFM, SEPL) as they appear in the README tables
 EC_STATES = {
@@ -32,8 +32,8 @@ EC_STATES = {
     "quiet-unlimited": (1, 0),
 }
 
-AC_DOCS = ["README.md", "linux/README.md"]
-WIN_DOCS = ["windows/README.md"]
+AC_DOCS = ["README.md", "data/linux/README.md"]
+WIN_DOCS = ["data/windows/README.md"]
 
 PROBLEMS: list[str] = []
 
@@ -153,7 +153,7 @@ def main() -> int:
     if PROBLEMS:
         print(f"\nFAIL: {len(PROBLEMS)} mismatch(es).", file=sys.stderr)
         return 1
-    print("OK: every documented figure matches linux/ac-4state/summary.csv and windows/summary.csv.")
+    print("OK: every documented figure matches data/linux/ac-4state/summary.csv and data/windows/summary.csv.")
     return 0
 
 
