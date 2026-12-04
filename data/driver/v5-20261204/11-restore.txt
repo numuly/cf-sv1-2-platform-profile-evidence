@@ -1,4 +1,4 @@
 stock module: panasonic_laptop refcount=0
-platform_profile present: ls: cannot access '/sys/firmware/acpi/platform_profile': No such file or directory
+platform_profile present: no (expected after restore; ls: cannot access '/sys/firmware/acpi/platform_profile': No such file or directory)
 ppd: active / balanced
 sv units: inactive,inactive,inactive
