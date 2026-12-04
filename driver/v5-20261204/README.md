@@ -2,7 +2,8 @@
 
 Date: 2026-12-04. Build, load and functional test of the **posted v5**
 series on this unit. This is the v5 counterpart of the v4 report in
-`README.md`; the v4 report and `logs-20261026/` are kept as history.
+`../archive/v4-20261026/README.md`; the v4 report and its logs are kept as
+history.
 
 ## Exact series
 
@@ -46,7 +47,7 @@ from `<20261025191300.1259541-1-alexyeo362@gmail.com>`).
 `sv` and the power-profiles daemon are both consumers/possible writers of the
 same EC state, so the test was run with `sv` stopped (its sentinel was stopped
 first) and `power-profiles-daemon` stopped and runtime-masked. The monitor in
-`logs-20261204/10-no-sv-monitor.log` covers the whole functional pass.
+`logs/10-no-sv-monitor.log` covers the whole functional pass.
 
 ## Build
 
@@ -62,8 +63,8 @@ rmmod panasonic_laptop
 insmod build/panasonic-laptop.ko
 ```
 
-The `.c` must sit next to the module `Makefile`; see `README.md` for the
-gotchas shared with the v4 build.
+The `.c` must sit next to the module `Makefile`; see
+`../archive/v4-20261026/README.md` for the gotchas shared with the v4 build.
 
 ## Results
 
@@ -124,7 +125,7 @@ No module, ACPI or resume errors; only the expected input-device line and
 
 ## Quantitative 4-state campaign (AC)
 
-Same method as `../linux/ac-4state/`: 3 interleaved rounds × 4 states, 30 s
+Same method as `../../linux/ac-4state/`: 3 interleaved rounds × 4 states, 30 s
 settle, 60 s `sysbench cpu --threads=8`, cooldown, 1 Hz RAPL + thermal
 sampling. The v5 module stayed loaded; each run records the
 `platform_profile` the driver reports after the EC write.
@@ -175,7 +176,7 @@ writes the EC; the only EC writer is `sv-hw`, which was not running.
 - Only s2idle is available on this unit; "resume" above is s2idle, not S3.
 - The v5 campaign ran on `7.3.4` with sysbench 1.0.20; the historical v3
   campaign ran on Ubuntu `7.0.0`. Absolute throughput and wattage differ,
-  which is why the historical table in `../linux/README.md` is not replaced.
+  which is why the historical table in `../../linux/README.md` is not replaced.
 - The class-device `custom` errno (`EOPNOTSUPP`) differs from the legacy one
   (`EINVAL`); this is the kernel class wrapper's validation, not a driver
   difference, and is noted so a Tested-by reply does not quote the wrong value.
@@ -184,19 +185,19 @@ writes the EC; the only EC writer is `sv-hw`, which was not running.
 
 | file | contents |
 |---|---|
-| `logs-20261204/00-environment.txt` | machine, BIOS, kernel, tool versions, suspend mode |
-| `logs-20261204/01-verification.txt` | Message-IDs and blob hashes |
-| `logs-20261204/02-choices.log` | both frontends' choice lists |
-| `logs-20261204/03-roundtrip-legacy.log` | legacy writes, read-back and EC cross-check |
-| `logs-20261204/04-roundtrip-class.log` | class writes, idempotent quiet |
-| `logs-20261204/05-custom.log` | direct-EC custom state and restore |
-| `logs-20261204/06-abi-reject.log` | rejected values on both frontends |
-| `logs-20261204/07-suspend-cool.log` | cool s2idle cycle and post-resume write |
-| `logs-20261204/08-suspend-quiet.log` | quiet s2idle cycle and post-resume write |
-| `logs-20261204/09-dmesg-filtered.txt` | filtered dmesg for the session |
-| `logs-20261204/10-no-sv-monitor.log` | 250 ms governor monitor |
-| `logs-20261204/10-no-sv-monitor.summary` | monitor aggregate |
-| `logs-20261204/11-restore.txt` | machine returned to the stock module |
-| `logs-20261204/scripts/functional.sh` | the harness that produced the functional logs |
-| `logs-20261204/ac-4state/` | 3 × 4 AC campaign: per-run CSV/meta/windows, `summary.csv`, `run.log`, `monitor.log` |
-| `logs-20261204/ac-4state/README.md` | campaign-specific notes and validity checks |
+| `logs/00-environment.txt` | machine, BIOS, kernel, tool versions, suspend mode |
+| `logs/01-verification.txt` | Message-IDs and blob hashes |
+| `logs/02-choices.log` | both frontends' choice lists |
+| `logs/03-roundtrip-legacy.log` | legacy writes, read-back and EC cross-check |
+| `logs/04-roundtrip-class.log` | class writes, idempotent quiet |
+| `logs/05-custom.log` | direct-EC custom state and restore |
+| `logs/06-abi-reject.log` | rejected values on both frontends |
+| `logs/07-suspend-cool.log` | cool s2idle cycle and post-resume write |
+| `logs/08-suspend-quiet.log` | quiet s2idle cycle and post-resume write |
+| `logs/09-dmesg-filtered.txt` | filtered dmesg for the session |
+| `logs/10-no-sv-monitor.log` | 250 ms governor monitor |
+| `logs/10-no-sv-monitor.summary` | monitor aggregate |
+| `logs/11-restore.txt` | machine returned to the stock module |
+| `logs/scripts/functional.sh` | the harness that produced the functional logs |
+| `logs/ac-4state/` | 3 × 4 AC campaign: per-run CSV/meta/windows, `summary.csv`, `run.log`, `monitor.log` |
+| `logs/ac-4state/README.md` | campaign-specific notes and validity checks |

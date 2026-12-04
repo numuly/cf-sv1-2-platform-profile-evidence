@@ -48,7 +48,7 @@ Do this once the upstream series is posted; **v5** is current.
    The v5 CF-SV1-2 entry is already patch 2/2.
 2. Apply it to `drivers/platform/x86/panasonic-laptop.c`, then build
    out-of-tree — the exact recipe and its gotchas are in
-   `driver/README.md` (the `.c` must sit next to the `Makefile`).
+   `driver/v5-20261204/README.md` (the `.c` must sit next to the `Makefile`).
 3. `rmmod panasonic_laptop && insmod build/panasonic-laptop.ko`
 4. Check what your model exposes:
    ```sh

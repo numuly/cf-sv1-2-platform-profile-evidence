@@ -1,7 +1,7 @@
 > **Historical record.** This is the v3 build/load test from 2026-10-16,
-> kept because it is the first hardware evidence for the quirk.  The current
-> test is in `../README.md` (RFC v4, 2026-10-26); the two "Not yet done"
-> items below were completed there.
+> kept because it is the first hardware evidence for the quirk. The current
+> test is in `../../v5-20261204/README.md` (2026-12-04); the two "Not yet
+> done" items below were completed in the later reports.
 
 # Test report — patched driver built and loaded on CF-SV1-2
 
@@ -104,9 +104,9 @@ recognised". No errors in `dmesg` on load or profile changes.
   (`.driver_data = &quirk_cf_sr4` + DMI entry, per Ilpo's review) has only had
   its hunk checked for apply — it has not been compiled, loaded, or had the
   `cool`/`quiet`/`performance` <-> `CEFM`/`EPLE` round-trip and the unmapped ->
-  `custom` case re-run on hardware.  Redo this on RFC v4.
+  `custom` case re-run on hardware.  Redo this on v4/v5.
 - the quirk rebased onto RFC v4;
 - the in-thread `Tested-by:` mail once v4 is available.
 
 (The corrected AC matrix, thermald A/B, Windows comparison and wall-meter
-input power are all done — see `../linux/`.)
+input power are all done — see `../../../linux/`.)

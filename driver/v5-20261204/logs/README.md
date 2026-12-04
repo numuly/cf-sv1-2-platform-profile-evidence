@@ -1,6 +1,6 @@
-# logs-20261204 — v5 functional test
+# v5-20261204/logs — functional test
 
-Raw logs for `../v5-20261204.md`. The run was made on the CF-SV1-2 with the
+Raw logs for `../README.md`. The run was made on the CF-SV1-2 with the
 exact posted v5 series, on `7.3.4+deb13-amd64`, AC power, `sv` stopped and
 `power-profiles-daemon` stopped/masked.
 

@@ -26,7 +26,7 @@ turbo on, `thermald` stopped. Method and limits: `docs/METHOD.md`.
 
 The v5 re-run on Debian 7.3.4 reproduced the lever (10.09/9.92 W locked vs
 24.22/25.16 W unlocked); the full table, build/load report and validity checks
-are in `driver/v5-20261204.md`. The table above is the original v3 measurement
+are in `driver/v5-20261204/README.md`. The table above is the original v3 measurement
 and is left unchanged.
 
 ## Layout
@@ -34,9 +34,9 @@ and is left unchanged.
 ```
 linux/       Linux measurements (README.md there)
 windows/     Windows 11 measurements, same unit (README.md there)
-driver/      CF-SV1-2 DMI entry, v5/v4 build/load reports and logs
-             (v5: driver/v5-20261204.md + logs-20261204/, including the
-              3 × 4 AC campaign)
+driver/      DMI entry + reports by test date: current v5 in
+             driver/v5-20261204/ (report + logs, including the 3 × 4 AC
+             campaign), v4/v3 under driver/archive/
 docs/        METHOD, COLUMNS, FAQ, TESTING
 superseded/  retracted round-1 data
 tools/       the measurement harness, the personal-data gate, the doc-number gate
@@ -44,7 +44,7 @@ tools/       the measurement harness, the personal-data gate, the doc-number gat
 
 To reproduce: v5 already carries the entry as patch 2/2; for the v4 path,
 `patch -p1 < driver/cf-sv1-platform_profile-quirk.patch` on top of v4.
-Recipe and build gotchas: `driver/README.md`; other models:
+Recipe and build gotchas: `driver/v5-20261204/README.md`; other models:
 `docs/TESTING.md`.
 
 ## Status
@@ -55,8 +55,8 @@ mapping (`cool`/`quiet`/`performance`, reusing `quirk_cf_sr4`).
 
 The exact v5 series was built, loaded and round-trip tested on this unit on
 2026-12-04: choices, both write frontends, `custom`, ABI rejects, two s2idle
-cycles and dmesg (`driver/v5-20261204.md`). The 3 × 4 AC campaign was re-run on
-the same code and is in `driver/logs-20261204/ac-4state/`. The v5 `Tested-by:`
+cycles and dmesg (`driver/v5-20261204/README.md`). The 3 × 4 AC campaign was re-run on
+the same code and is in `driver/v5-20261204/logs/ac-4state/`. The v5 `Tested-by:`
 reply is the remaining step.
 
 Data states: `v5-test-20261204` (functional v5 evidence),

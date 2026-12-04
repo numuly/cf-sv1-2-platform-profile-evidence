@@ -1,7 +1,7 @@
 # ac-4state — v5 AC power/temperature matrix
 
 3 interleaved rounds × 4 states on AC, same method as
-`../../../linux/ac-4state/` and `../../../docs/METHOD.md`: write
+`../../../../linux/ac-4state/` and `../../../../docs/METHOD.md`: write
 `SEFM`/`SEPL` through `acpi_call`, 30 s settle, 60 s
 `sysbench cpu --threads=8`, cooldown, 1 Hz RAPL + thermal sampling.
 
