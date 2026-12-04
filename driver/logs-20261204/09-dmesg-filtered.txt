@@ -1,0 +1,12 @@
+[33110.053036] input: Panasonic Laptop Support as /devices/virtual/input/input29
+[33136.484976] input: Panasonic Laptop Support as /devices/virtual/input/input30
+[33142.309545] PM: suspend entry (s2idle)
+[33156.585631] PM: suspend exit
+[33159.517759] PM: suspend entry (s2idle)
+[33173.590421] PM: suspend exit
+[33188.063724] input: Panasonic Laptop Support as /devices/virtual/input/input31
+[33197.873400] input: Panasonic Laptop Support as /devices/virtual/input/input32
+[33203.678840] PM: suspend entry (s2idle)
+[33217.592090] PM: suspend exit
+[33220.522737] PM: suspend entry (s2idle)
+[33234.595797] PM: suspend exit

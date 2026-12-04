@@ -1,0 +1,5 @@
+custom = passive + unlocked, written straight to the EC
+before         quiet        quiet        0x1    0x1   
+after          custom       custom       0x1    0x0   
+restore via ABI (legacy): performance
+performance    performance  performance  0x0    0x0   

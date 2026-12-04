@@ -1,0 +1,7 @@
+=== legacy /sys/firmware/acpi/platform_profile ===
+  custom     exit=1  ./scripts/functional.sh: line 82: echo: write error: Invalid argument
+  max-power  exit=1  ./scripts/functional.sh: line 82: echo: write error: Operation not supported
+=== class /sys/class/platform-profile/platform-profile-0/profile ===
+  custom     exit=1  ./scripts/functional.sh: line 87: echo: write error: Operation not supported
+  max-power  exit=1  ./scripts/functional.sh: line 87: echo: write error: Operation not supported
+state after rejects: performance

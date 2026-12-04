@@ -1,0 +1,13 @@
+date: 2026-12-04T10:24:12+08:00
+kernel: Linux debian 7.3.4+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 7.3.4-1~bpo13+1 (2026-11-15) x86_64 GNU/Linux
+gcc: gcc (Debian 14.2.0-19) 14.2.0
+sysbench: sysbench 1.0.20
+acpi-call: acpi-call/1.2.2, 6.12.118+deb13-amd64, x86_64: installed;acpi-call/1.2.2, 7.3.4+deb13-amd64, x86_64: installed;
+module vermagic: 7.3.4+deb13-amd64 SMP preempt mod_unload 
+mem_sleep: [s2idle]
+sys_vendor: Panasonic Corporation
+product_name: CFSV1-2
+product_version: 002
+board_name: CFSV1-2H
+bios_version: V2.00L24
+bios_date: 08/27/2026

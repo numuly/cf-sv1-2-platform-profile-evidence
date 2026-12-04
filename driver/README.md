@@ -1,4 +1,8 @@
-# Test report — patched driver built and loaded on CF-SV1-2
+> **v5 tested 2026-12-04.** See `v5-20261204.md` and `logs-20261204/`
+> (functional pass plus the 3 × 4 AC campaign). The v4 report below is
+> retained as history.
+
+# Test report — v4 patched driver built and loaded on CF-SV1-2
 
 Date: 2026-10-26. Build + load + round-trip test of **RFC v4** of Alex Yeo's
 `panasonic-laptop` platform_profile series with the CF-SV1-2 DMI entry

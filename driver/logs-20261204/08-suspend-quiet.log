@@ -1,0 +1,5 @@
+profile before: quiet
+set quiet; CEFM=0x1 EPLE=0x1
+rtcwake: wakeup from "mem" using /dev/rtc0 at Fri Dec  4 02:24:47 2026
+after resume: profile=quiet CEFM=0x1 EPLE=0x1
+write after resume: profile=performance CEFM=0x0 EPLE=0x0

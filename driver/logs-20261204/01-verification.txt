@@ -1,0 +1,12 @@
+v5 series: 1230365
+cover:      <20261203085856.1005881-1-alexyeo362@gmail.com>
+patch 1/2:  <20261203085856.1005881-2-alexyeo362@gmail.com>
+patch 2/2:  <20261203085856.1005881-3-alexyeo362@gmail.com>
+
+preimage (v5 base)  ef2ada1ba6273cde4ecba3de1f6dd12448c4bfc2
+post 1/2            06b45043d81eb2fdb6470f7b10de808489e96889
+post 2/2            cb0b9bd49e3874ded935eb4a7ee0e6d94875b94b
+built source        cb0b9bd49e3874ded935eb4a7ee0e6d94875b94b
+
+build: make -C /lib/modules/7.3.4+deb13-amd64/build M=/tmp/opencode/kmod-build modules
+result: 7.3.4+deb13-amd64 SMP preempt mod_unload 

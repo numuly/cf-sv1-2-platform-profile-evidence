@@ -1,10 +1,10 @@
 # CF-SV1-2 platform_profile — evidence
 
 Measurements and the DMI entry for Panasonic **CF-SV1-2** in the
-`panasonic-laptop` `platform_profile` series (RFC thread:
-<https://lore.kernel.org/all/20261007190446.38862-1-alexyeo362@gmail.com/>).
+`panasonic-laptop` `platform_profile` series (current v5 thread:
+<https://lore.kernel.org/platform-driver-x86/20261203085856.1005881-1-alexyeo362@gmail.com/>).
 The driver change lives in that series; this repository holds the measurements,
-the proposed DMI entry and its build/load report.
+the DMI entry (patch 2/2 of v5) and the v5/v4 build/load reports.
 
 ## Results
 
@@ -24,30 +24,45 @@ turbo on, `thermald` stopped. Method and limits: `docs/METHOD.md`.
   at EPP=0, ~6 W at EPP=100 — the same ballpark as Linux unlocked), with a wall
   peak of 34.7 W. All 15 firmware tables are byte-identical to the Linux dump.
 
+The v5 re-run on Debian 7.3.4 reproduced the lever (10.09/9.92 W locked vs
+24.22/25.16 W unlocked); the full table, build/load report and validity checks
+are in `driver/v5-20261204.md`. The table above is the original v3 measurement
+and is left unchanged.
+
 ## Layout
 
 ```
 linux/       Linux measurements (README.md there)
 windows/     Windows 11 measurements, same unit (README.md there)
-driver/      CF-SV1-2 DMI entry, v4 build/load/round-trip report and logs
+driver/      CF-SV1-2 DMI entry, v5/v4 build/load reports and logs
+             (v5: driver/v5-20261204.md + logs-20261204/, including the
+              3 × 4 AC campaign)
 docs/        METHOD, COLUMNS, FAQ, TESTING
 superseded/  retracted round-1 data
 tools/       the measurement harness, the personal-data gate, the doc-number gate
 ```
 
-To reproduce: `patch -p1 < driver/cf-sv1-platform_profile-quirk.patch` on top of
-RFC v4 — recipe in `driver/README.md`, other models in `docs/TESTING.md`.
+To reproduce: v5 already carries the entry as patch 2/2; for the v4 path,
+`patch -p1 < driver/cf-sv1-platform_profile-quirk.patch` on top of v4.
+Recipe and build gotchas: `driver/README.md`; other models:
+`docs/TESTING.md`.
 
 ## Status
 
-Upstream is at **v4** (2026-10-26); Alex confirmed the SV1 mapping
-(`cool`/`quiet`/`performance`, reusing `quirk_cf_sr4`) and asked for the DMI
-entry as its own patch on top of the series. The entry is rebased, built and
-loaded, and the round-trip / `custom` / s2idle-resume tests are in
-`driver/README.md`; the formal `Tested-by:` and the entry were sent on
-2026-10-26. Data state: tag
-`v4-test-20261026` (the v3 measurement state remains `round-3-20261018`). The
-round-1 AC table is retracted (`superseded/`).
+Upstream is at **v5** (2026-12-03), a proper non-RFC series; patch 2/2 is the
+CF-SV1-2 entry and carries our `Signed-off-by:`. Alex confirmed the SV1
+mapping (`cool`/`quiet`/`performance`, reusing `quirk_cf_sr4`).
+
+The exact v5 series was built, loaded and round-trip tested on this unit on
+2026-12-04: choices, both write frontends, `custom`, ABI rejects, two s2idle
+cycles and dmesg (`driver/v5-20261204.md`). The 3 × 4 AC campaign was re-run on
+the same code and is in `driver/logs-20261204/ac-4state/`. The v5 `Tested-by:`
+reply is the remaining step.
+
+Data states: `v5-test-20261204` (functional v5 evidence),
+`v5-ac-4state-20261204` (v5 AC campaign), `v4-test-20261026` (v4 evidence) and
+`round-3-20261018` (v3 measurements). The round-1 AC table is retracted
+(`superseded/`).
 
 ## Notes
 
