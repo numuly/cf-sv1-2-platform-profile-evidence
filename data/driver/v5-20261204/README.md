@@ -4,6 +4,8 @@ Raw logs for `../../../REPORT.md`. The run was made on the CF-SV1-2 with the
 exact posted v5 series, on `7.3.4+deb13-amd64`, AC power, `sv` stopped and
 `power-profiles-daemon` stopped/masked.
 
+Snapshot tag: `v5-test-20261204` (functional evidence).
+
 | file | what it shows |
 |---|---|
 | `00-environment.txt` | kernel, BIOS, gcc, acpi-call, sysbench, suspend mode |
