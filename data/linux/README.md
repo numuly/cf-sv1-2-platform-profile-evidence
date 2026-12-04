@@ -2,8 +2,10 @@
 
 Everything measured on Linux for the `platform_profile` discussion, in one
 directory. Machine: Panasonic CF-SV1-2 (DMI `CFSV1-2`, board `CFSV1-2H`),
-i5-1145G7, BIOS V2.00L23, kernel 7.0.0-38-generic (Ubuntu). The patched-driver
-build/load test ran on a later install, `7.3.0-9-generic` — `../../docs/archive/v4-20261026.md`.
+i5-1145G7, BIOS V2.00L23, kernel 7.0.0-38-generic (Ubuntu). This is the v3
+firmware-path snapshot; the v5 re-run is `../driver/v5-20261204/ac-4state/`.
+The v3 build/load test ran on a later install, `7.3.0-9-generic` —
+`../../docs/archive/v3-20261016.md`.
 
 - instrument/settings/formulas: `../../docs/METHOD.md`
 - CSV column meanings: `../../docs/COLUMNS.md`
@@ -29,9 +31,9 @@ temperature lever** at essentially equal package power. `MSR 0x610` reads
 
 | directory | contents | status |
 |---|---|---|
-| `ac-4state/` | 3 rounds × 4 states: `r*.csv` samples (+ `.csv.meta`, `.csv.windows`), `summary.csv`, `run.log` | current — the table above |
-| `battery-4state/` | the same matrix on battery, EPP pinned to performance (+ `summary.csv`) | current |
-| `thermald/` | boot A/B capture showing the one-shot `_OSC` unlock (`README.md` annotates the raw logs) | current |
+| `ac-4state/` | 3 rounds × 4 states: `r*.csv` samples (+ `.csv.meta`, `.csv.windows`), `summary.csv`, `run.log` | v3 — the table above |
+| `battery-4state/` | the same matrix on battery, EPP pinned to performance (+ `summary.csv`) | v3 |
+| `thermald/` | boot A/B capture showing the one-shot `_OSC` unlock (`README.md` annotates the raw logs) | v3 |
 | `acpi/` | `ssdt2.dat` + decompiled `ssdt2.dsl` (the `SEFM`/`SEPL`/`IETM` AML), full `acpidump`, `dmidecode`, firmware baseline | evidence |
 | `logs/` | per-session run logs (read-backs, scores, temps, suspend/resume) | evidence |
 | `environment.txt` | kernel, tools, governor/EPP settings, and what was *not* recorded | — |
@@ -57,7 +59,8 @@ caveat: `thermald/`.
 ## Reproducibility anchors
 
 - `acpi/ssdt2.dat` sha256 = `f0d92acf…` (the value quoted in the thread).
-- The table quoted in the thread is the median of `ac-4state/summary.csv`.
+- The thread table uses the median score and power and the maximum temperature
+from `ac-4state/summary.csv`.
 - Raw 1 Hz samples for every run are included here.
 
 The captures are published as evidence, not as a machine fingerprint: the

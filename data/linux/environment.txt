@@ -21,7 +21,7 @@ being filled in later from memory.
 |---|---|
 | OS | Ubuntu |
 | kernel (measurements) | **7.0.0-38-generic** |
-| kernel (patched-driver build/load test) | **7.3.0-9-generic** — see `../../docs/archive/v4-20261026.md` |
+| kernel (patched-driver build/load test) | **7.3.0-9-generic** — see `../../docs/archive/v3-20261016.md` |
 | iasl | 20251212 (used for `acpi/ssdt2.dsl`) |
 | sysbench | `sysbench cpu --threads=8 --time=60` (version not recorded) |
 | thermald | present; stopped for the AC matrix, A/B-tested separately |

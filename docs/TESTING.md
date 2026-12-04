@@ -40,12 +40,11 @@ the same table.
 
 ## Level 2 — the actual driver (what a `Tested-by:` needs)
 
-Do this once the upstream series is posted; **v5** is current.
+The series is posted; **v5** is current.
 
-1. Get the series from the thread on lore
-   (<https://lore.kernel.org/all/20261007190446.38862-1-alexyeo362@gmail.com/>);
-   take the latest version from the thread (v5 at the time of writing).
-   The v5 CF-SV1-2 entry is already patch 2/2.
+1. Get v5 from the thread on lore
+   (<https://lore.kernel.org/platform-driver-x86/20261203085856.1005881-1-alexyeo362@gmail.com/>).
+   The CF-SV1-2 entry is already patch 2/2.
 2. Apply it to `drivers/platform/x86/panasonic-laptop.c`, then build
    out-of-tree — the exact recipe and its gotchas are in
    `../REPORT.md` (the `.c` must sit next to the `Makefile`).

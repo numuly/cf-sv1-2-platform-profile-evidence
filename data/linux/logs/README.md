@@ -1,6 +1,6 @@
 # data/linux/logs — session logs
 
-Raw per-session logs of the current campaigns:
+Raw per-session logs of the 2026-10 Linux campaign (the v3 firmware path):
 
 | file | session |
 |---|---|

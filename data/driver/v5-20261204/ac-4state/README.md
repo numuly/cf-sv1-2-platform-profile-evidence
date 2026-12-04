@@ -33,6 +33,10 @@ the historical table is left unchanged.
 - `platform_profile` recorded after each write is cool/quiet/performance/
   custom as expected.
 
+The `ppd: active` line at the top of `campaign.log` is the preflight snapshot
+taken before the runner stopped and runtime-masked PPD; `monitor.log` shows
+`ppd=inactive` in all 692 samples.
+
 `S0IX`/`PWRS` show `AE_NOT_FOUND` in the `.meta` files because the harness
 reads them under the EC path; both are platform-level root objects
 (`\S0IX`/`\PWRS`). The historical `../../../linux/ac-4state/` metas have the same

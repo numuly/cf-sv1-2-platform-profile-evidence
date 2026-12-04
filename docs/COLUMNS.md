@@ -4,7 +4,7 @@ The Linux sample files are intentionally headerless — they are written by the
 harness one row per second and the header costs nothing but noise. This file is
 the schema that goes with them. (The Windows sample files do carry a header.)
 
-## Linux sample files — `data/linux/**/r*_*.csv`, `bat_*.csv`, `state_*.csv`
+## Linux sample files — `data/linux/**/r*_*.csv`, `data/driver/*/ac-4state/r*_*.csv`, `bat_*.csv`, `state_*.csv`
 
 | # | column | unit | source |
 |---|---|---|---|

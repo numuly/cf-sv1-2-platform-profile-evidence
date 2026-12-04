@@ -23,4 +23,5 @@ Notes:
   sysbench score, PL1/PL2) was only kept in the two `.log` files here;
 * the fan-vs-temperature comparison within a fixed TDP state is the one part
   that survives, because both arms shared the session condition;
-* the corrected, current matrix is `../../linux/ac-4state/summary.csv`.
+* the corrected v3 matrix is `../../linux/ac-4state/summary.csv`; the v5 re-run
+  is `../../driver/v5-20261204/ac-4state/summary.csv`.

@@ -87,10 +87,12 @@ files, so the spread is visible.
 * Aggregation: median over the pooled load samples of 3 rounds per state; max
   package temperature over all samples of the state.
 
-## Not recorded (fix on the next capture)
+## Not recorded in the v3 Linux session (fix on the next capture)
 
-The single list of what was not captured — it is kept here, next to the method it
-affects, rather than repeated in the environment captures. None of these change a
+The single list of what was not captured in the 2026-10-16 Linux session — it
+is kept here, next to the method it affects, rather than repeated in the
+environment captures. The v5 re-run recorded its own versions in
+`../data/driver/v5-20261204/00-environment.txt`. None of these change a
 conclusion, but they are the first things a reviewer asks about:
 
 * exact `sysbench` version and build;

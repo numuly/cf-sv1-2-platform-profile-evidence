@@ -55,7 +55,7 @@ The series was applied to its exact pre-image and built out-of-tree against
 the running headers:
 
 ```sh
-git am v5.mbox                                  # patches 1/2 and 2/2
+git am v5.mbox   # v5 thread mbox (Message-IDs above); patches 1/2 and 2/2
 cp .../panasonic-laptop.c build/
 printf 'obj-m += panasonic-laptop.o\n' > build/Makefile
 make -C /lib/modules/$(uname -r)/build M=$PWD/build modules
@@ -121,7 +121,8 @@ still reaches the EC.
 ### dmesg
 
 No module, ACPI or resume errors; only the expected input-device line and
-`PM: suspend entry/exit` (`09-dmesg-filtered.txt`).
+`PM: suspend entry/exit` (`09-dmesg-filtered.txt`; it covers the whole session,
+including both suspend checks in `07`/`08`).
 
 ## Quantitative 4-state campaign (AC)
 

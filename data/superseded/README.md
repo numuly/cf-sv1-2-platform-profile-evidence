@@ -18,8 +18,9 @@ they show ~6.2 W in all four states, the opposite of what the corrected
 measurements show.
 
 - Retracted in round 2 (2026-10-16), corrected in round 3 (2026-10-18).
-- Corrected, current data: `../linux/ac-4state/`
+- Corrected v3 data: `../linux/ac-4state/`
   (the table is `../linux/ac-4state/summary.csv`; the thread quotes its medians).
+- The v5 re-run of the same matrix: `../driver/v5-20261204/ac-4state/`.
 - What still survives from these runs: the *fan* comparison within a fixed TDP
   state, because both arms shared the EPP condition. The power comparison does
   not.

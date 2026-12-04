@@ -37,8 +37,8 @@ follows instead of going stale.
 Evidence — boot A/B capture, interaction capture, and the boot-transient caveat:
 `../data/linux/thermald/`.
 
-## 3. Why does CF-SR4 get `cool` while the other models only get
-`balanced`/`quiet`/`performance`?
+## 3. Why does CF-SR4 (and now CF-SV1-2) get `cool` while the default
+models only get `balanced`/`performance`?
 
 This is the one open question in the thread and it is a **policy choice, not a
 technical limit**:
@@ -47,8 +47,8 @@ technical limit**:
   honest description, and `balanced` would be a worse name for the same state;
 * CF-SV1-2 shows the *same* boolean mapping (`SEFM`/`SEPL`) as CF-SR4, so the
   published patch reuses the SR4 struct and exposes `cool`; dropping `cool` (so
-  the model shows only `balanced`/`quiet`/`performance`) is a one-line change if
-  the maintainer prefers to keep that name SR4-only;
+  this model shows only `quiet`/`performance`) is a one-line change if the
+  maintainer prefers to keep that name SR4-only;
 * the measurements do not depend on the choice — `cool` and `balanced` are the
   same EC state.
 
