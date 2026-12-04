@@ -1,0 +1,13 @@
+round,state,sysbench_e_per_s,pkg_w,pkg_max_mdegC
+1,active-locked,9054.91,10.1029,38000
+1,quiet-locked,8938.01,9.9615,48000
+1,active-unlimited,14422.93,24.0590,68000
+1,quiet-unlimited,14429.96,25.1599,84000
+2,quiet-unlimited,14405.74,25.5296,84000
+2,active-unlimited,14428.09,24.4056,74000
+2,quiet-locked,9021.43,9.9212,54000
+2,active-locked,9097.81,10.0878,47000
+3,active-locked,9124.36,9.9247,45000
+3,quiet-locked,9080.76,9.9238,52000
+3,active-unlimited,14402.48,24.2186,72000
+3,quiet-unlimited,14428.60,25.1417,84000

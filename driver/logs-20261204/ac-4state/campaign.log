@@ -1,0 +1,52 @@
+=== campaign start 2026-12-04T10:27:56+08:00 ===
+kernel: 7.3.4+deb13-amd64
+sv units: inactive,inactive,inactive,inactive,inactive
+ppd: active
+acpi_call: yes  msr: yes
+AC: 1
+EC: CEFM=0x0 EPLE=0x1
+loaded: panasonic_laptop  choices=cool quiet performance
+preflight: OK
+setting EPP=performance, no_turbo=0 ...
+  EPP set on 8 policies; no_turbo=0
+2026-12-04T10:27:59 START rounds=3 load=60s threads=8 EPP=performance no_turbo=0
+2026-12-04T10:27:59 MSR 0x610: PL1=28.0 W PL2=60.0 W
+2026-12-04T10:28:00 r1 active-locked: set SEFM=0 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1 platform_profile=cool
+2026-12-04T10:29:30   -> score=9054.9 e/s  pkg=10.10 W  pkg_max=38.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1
+2026-12-04T10:29:35 r1 quiet-locked: set SEFM=1 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1 platform_profile=quiet
+2026-12-04T10:31:05   -> score=8938.0 e/s  pkg=9.96 W  pkg_max=48.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1
+2026-12-04T10:31:16 r1 active-unlimited: set SEFM=0 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0 platform_profile=performance
+2026-12-04T10:32:46   -> score=14422.9 e/s  pkg=24.06 W  pkg_max=68.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0
+2026-12-04T10:32:56 r1 quiet-unlimited: set SEFM=1 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0 platform_profile=custom
+2026-12-04T10:34:26   -> score=14430.0 e/s  pkg=25.16 W  pkg_max=84.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0
+2026-12-04T10:35:32 r2 quiet-unlimited: set SEFM=1 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0 platform_profile=custom
+2026-12-04T10:37:02   -> score=14405.7 e/s  pkg=25.53 W  pkg_max=84.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0
+2026-12-04T10:38:33 r2 active-unlimited: set SEFM=0 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0 platform_profile=performance
+2026-12-04T10:40:03   -> score=14428.1 e/s  pkg=24.41 W  pkg_max=74.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0
+2026-12-04T10:40:24 r2 quiet-locked: set SEFM=1 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1 platform_profile=quiet
+2026-12-04T10:41:54   -> score=9021.4 e/s  pkg=9.92 W  pkg_max=54.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1
+2026-12-04T10:42:25 r2 active-locked: set SEFM=0 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1 platform_profile=cool
+2026-12-04T10:43:55   -> score=9097.8 e/s  pkg=10.09 W  pkg_max=47.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1
+2026-12-04T10:44:00 r3 active-locked: set SEFM=0 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1 platform_profile=cool
+2026-12-04T10:45:30   -> score=9124.4 e/s  pkg=9.92 W  pkg_max=45.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x1
+2026-12-04T10:45:36 r3 quiet-locked: set SEFM=1 SEPL=1 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1 platform_profile=quiet
+2026-12-04T10:47:06   -> score=9080.8 e/s  pkg=9.92 W  pkg_max=52.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x1
+2026-12-04T10:47:21 r3 active-unlimited: set SEFM=0 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0 platform_profile=performance
+2026-12-04T10:48:51   -> score=14402.5 e/s  pkg=24.22 W  pkg_max=72.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x0 EPLE=0x0
+2026-12-04T10:49:07 r3 quiet-unlimited: set SEFM=1 SEPL=0 -> AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0 platform_profile=custom
+2026-12-04T10:50:37   -> score=14428.6 e/s  pkg=25.14 W  pkg_max=84.0 C  post=AC=1 S0IX=Error: AE_NOT_FOUND PWRS=Error: AE_NOT_FOUND CEFM=0x1 EPLE=0x0
+2026-12-04T10:51:42 DONE — summary.csv written
+2026-12-04T10:51:42 per-state (median of rounds):
+2026-12-04T10:51:42   active-locked    e/s=  9097.8  pkg=10.09 W  pkg_max=47.0 C
+2026-12-04T10:51:42   quiet-locked     e/s=  9021.4  pkg= 9.92 W  pkg_max=54.0 C
+2026-12-04T10:51:42   active-unlimited e/s= 14422.9  pkg=24.22 W  pkg_max=74.0 C
+2026-12-04T10:51:42   quiet-unlimited  e/s= 14428.6  pkg=25.16 W  pkg_max=84.0 C
+=== matrix rc=0 2026-12-04T10:51:42+08:00 ===
+monitor samples: 692
+monitor bad unit samples: 0
+monitor socket samples: 0
+monitor svproc>0: 0
+monitor ppd active: 0
+journal sv lines: 0
+restored: stock=0 ppd=active/balanced profile=ls: cannot access '/sys/firmware/acpi/platform_profile': No such file or directory
+=== campaign done 2026-12-04T10:51:44+08:00 ===
