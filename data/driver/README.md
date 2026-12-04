@@ -1,7 +1,8 @@
 # Driver test logs — CF-SV1-2
 
-Current report: `../../REPORT.md`. The DMI entry is
-`../../cf-sv1-platform_profile-quirk.patch` (patch 2/2 of v5).
+Current report: `../../REPORT.md`. The v4 standalone DMI entry is
+`../../cf-sv1-platform_profile-quirk.patch`; the posted v5 2/2 is
+`../../cf-sv1-platform_profile-v5-2of2.patch`.
 
 | version | test date | logs | report | status |
 |---|---|---|---|---|

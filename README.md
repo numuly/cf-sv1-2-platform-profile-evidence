@@ -4,7 +4,7 @@ Measurements and the DMI entry for Panasonic **CF-SV1-2** in the
 `panasonic-laptop` `platform_profile` series (current v5 thread:
 <https://lore.kernel.org/platform-driver-x86/20261203085856.1005881-1-alexyeo362@gmail.com/>).
 The driver change lives in that series; this repository holds the measurements,
-the DMI entry (patch 2/2 of v5) and the v5/v4 build/load reports.
+the v4 standalone DMI entry, the posted v5 2/2 patch and the v5/v4 build/load reports.
 
 ## Results
 
@@ -33,7 +33,8 @@ unchanged.
 
 ```
 REPORT.md                 current v5 test report (2026-12-04)
-cf-sv1-...patch           the DMI entry (patch 2/2 of v5)
+cf-sv1-platform_profile-quirk.patch      v4 standalone DMI entry (e929d252→69d255a0)
+cf-sv1-platform_profile-v5-2of2.patch    posted v5 2/2 (06b45043→cb0b9bd4)
 data/linux/               Linux measurements — the firmware path
 data/windows/             Windows 11 measurements on the same unit
 data/driver/v5-20261204/  v5 raw logs + 3 × 4 AC campaign
@@ -44,7 +45,8 @@ docs/archive/             v4 and v3 reports
 tools/                    the measurement harness and the personal-data gate
 ```
 
-To reproduce: v5 already carries the entry as patch 2/2; for the v4 path,
+To reproduce: v5 already carries the entry as patch 2/2 (the posted text is
+saved as `cf-sv1-platform_profile-v5-2of2.patch`); for the v4 path,
 `patch -p1 < cf-sv1-platform_profile-quirk.patch` on top of v4. Recipe and
 build gotchas: `REPORT.md`; other models: `docs/TESTING.md`.
 

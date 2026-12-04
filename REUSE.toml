@@ -12,7 +12,7 @@
 version = 1
 
 [[annotations]]
-path = "cf-sv1-platform_profile-quirk.patch"
+path = ["cf-sv1-platform_profile-quirk.patch", "cf-sv1-platform_profile-v5-2of2.patch"]
 SPDX-FileCopyrightText = "2026 Wu Zhipeng <zepwu@foxmail.com>"
 SPDX-License-Identifier = "GPL-2.0-only"
 
