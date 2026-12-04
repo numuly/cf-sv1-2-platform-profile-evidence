@@ -6,7 +6,9 @@ The headline results are deliberately repeated: the root README shows them so a
 visitor sees the answer immediately, `data/linux/README.md` shows them so the Linux
 directory explains itself, and `data/windows/README.md` shows the Windows ones. This
 script turns that duplication into a checked invariant -- it recomputes every
-figure from the raw summaries and fails if a README disagrees.
+figure from the raw summaries and fails if a README disagrees. `REPORT.md` repeats
+the v5 AC campaign table from `data/driver/v5-20261204/ac-4state/summary.csv`, so
+that table is checked too.
 
     tools/check-doc-numbers.py            # from the repository root
     tools/check-doc-numbers.py --verbose
@@ -21,6 +23,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AC_SUMMARY = ROOT / "data/linux/ac-4state/summary.csv"
+V5_SUMMARY = ROOT / "data/driver/v5-20261204/ac-4state/summary.csv"
 WIN_SUMMARY = ROOT / "data/windows/summary.csv"
 WALL_METER = ROOT / "data/windows/power/wall-meter.csv"
 
@@ -48,16 +51,16 @@ def round2(value: float) -> float:
     return float(f"{value + 1e-9:.2f}")
 
 
-def ac_expected() -> dict:
+def ac_expected(path=AC_SUMMARY) -> dict:
     """Per EC state: (score, pkg W, pkg max °C) recomputed from the campaign."""
-    rows = read_csv(AC_SUMMARY)
+    rows = read_csv(path)
     out = {}
     for state in EC_STATES:
         mine = [r for r in rows if r["state"] == state]
         if not mine:
-            PROBLEMS.append(f"{AC_SUMMARY}: no rows for state {state}")
+            PROBLEMS.append(f"{path}: no rows for state {state}")
             continue
-        score = int(round(statistics.median(float(r["sysbench_e_per_s"]) for r in mine)))
+        score = statistics.median(float(r["sysbench_e_per_s"]) for r in mine)
         pkg = round2(statistics.median(float(r["pkg_w"]) for r in mine))
         temp = max(int(r["pkg_max_mdegC"]) for r in mine) // 1000
         out[state] = (score, pkg, temp)
@@ -89,7 +92,7 @@ def cells(line: str) -> list[str]:
     return out
 
 
-def check_ac(docs, expected) -> None:
+def check_ac(docs, expected, score_fmt) -> None:
     for doc in docs:
         path = ROOT / doc
         text = path.read_text(encoding="utf-8")
@@ -108,7 +111,7 @@ def check_ac(docs, expected) -> None:
             seen.add(state)
             score, pkg, temp = expected[state]
             got = (c[2], c[3], c[4])
-            want = (str(score), f"{pkg:.2f}", str(temp))
+            want = (score_fmt(score), f"{pkg:.2f}", str(temp))
             if got != want:
                 PROBLEMS.append(f"{doc}: {state}: table says {got}, summary says {want}")
             elif "--verbose" in sys.argv:
@@ -146,14 +149,16 @@ def check_windows(docs, expected) -> None:
 
 def main() -> int:
     print("checking the README tables against the raw summaries")
-    check_ac(AC_DOCS, ac_expected())
+    check_ac(AC_DOCS, ac_expected(), lambda v: str(int(round(v))))
+    check_ac(["REPORT.md"], ac_expected(V5_SUMMARY), lambda v: f"{v:.1f}")
     check_windows(WIN_DOCS, win_expected())
     for problem in PROBLEMS:
         print("MISMATCH:", problem)
     if PROBLEMS:
         print(f"\nFAIL: {len(PROBLEMS)} mismatch(es).", file=sys.stderr)
         return 1
-    print("OK: every documented figure matches data/linux/ac-4state/summary.csv and data/windows/summary.csv.")
+    print("OK: every documented figure matches data/linux/ac-4state/summary.csv, "
+          "data/driver/v5-20261204/ac-4state/summary.csv and data/windows/summary.csv.")
     return 0
 
 
