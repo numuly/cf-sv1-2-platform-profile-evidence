@@ -1,3 +1,5 @@
+# Note: the two Wi-Fi MAC addresses in the dmesg tail were redacted for publication.
+
 === pre-suspend 2026-10-26T19:06:35+08:00 ===
 profile=quiet class=quiet CEFM=0x1 EPLE=0x1
 === suspend (s2idle) 20s ===

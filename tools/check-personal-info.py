@@ -26,6 +26,7 @@ PLACEHOLDER_VALUES = {
 FINDINGS: list[str] = []
 
 PRODUCT_KEY = re.compile(rb"[A-Z0-9]{5}(?:-[A-Z0-9]{5}){4}")
+MAC = re.compile(r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
 
 # Same hexdump formats as the scrubber; keys straddle lines there.
 HEXDUMP_LINE = re.compile(
@@ -92,6 +93,8 @@ def check_text(path: Path, text: str) -> None:
             flag(path, i, "OEM product-key shape", line)
         if re.search(r"WIN-[A-Z0-9]{12}", line):
             flag(path, i, "Windows auto-generated host name", line)
+        if MAC.search(line):
+            flag(path, i, "MAC address", line)
         if re.search(r"(^|[/\\])home/[a-z0-9_-]+/|C:\\Users\\", line):
             flag(path, i, "user path", line)
         m = re.match(r"^\s*host:\s*(\S.*?)\s*$", line)
