@@ -10,6 +10,8 @@ The v5 module was loaded for the whole run, so each `.meta` also records the
 expected cool/quiet/performance/custom mapping. `sv` was off and
 `power-profiles-daemon` was stopped/masked for the entire campaign.
 
+Snapshot tag: `v5-ac-4state-20261204` (AC campaign).
+
 | state (EC) | `platform_profile` | sysbench e/s (median) | pkg W (median) | pkg max °C |
 |---|---|---|---|---|
 | `SEFM 0 SEPL 1` | `cool` | 9097.8 | 10.09 | 47 |
