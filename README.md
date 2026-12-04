@@ -59,8 +59,9 @@ mapping (`cool`/`quiet`/`performance`, reusing `quirk_cf_sr4`).
 The exact v5 series was built, loaded and round-trip tested on this unit on
 2026-12-04: choices, both write frontends, `custom`, ABI rejects, two s2idle
 cycles and dmesg (`REPORT.md`). The 3 × 4 AC campaign was re-run on the same
-code and is in `data/driver/v5-20261204/ac-4state/`. The v5 `Tested-by:` reply
-is the remaining step.
+code and is in `data/driver/v5-20261204/ac-4state/`. The v5 `Tested-by:` was
+sent on 2026-12-04; a follow-up clarified the test environment and the ABI
+wording.
 
 Data states: `v5-test-20261204` (functional v5 evidence),
 `v5-ac-4state-20261204` (v5 AC campaign), `v4-test-20261026` (v4 evidence) and
